@@ -1,0 +1,14 @@
+bin/
+obj/
+artifacts/
+TestResults/
+.vs/
+.idea/
+*.user
+.DS_Store
+*.pfx
+*.pem
+*.key
+*.local.json
+.env
+.env.*

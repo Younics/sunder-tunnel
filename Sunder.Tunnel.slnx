@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Sunder.Tunnel/Sunder.Tunnel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Sunder.Tunnel.Tests/Sunder.Tunnel.Tests.csproj" />
+  </Folder>
+</Solution>
