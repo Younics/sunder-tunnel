@@ -23,6 +23,11 @@ The tests use temporary certificates and loopback sockets. They cover HTTP/1.1
 upgrade and HTTP/2 extended CONNECT, origin checks, registration, reconnect,
 fragmentation, message limits and isolation between connections.
 
+[Tunnel validation](.github/workflows/tunnel-validation.yml) runs on pull
+requests to `main`, pushes to `main` and manual dispatch. It checks the locked
+restore, runs the tests and verifies a Release publish in temporary storage.
+The workflow has read-only access and requires no secrets.
+
 ## Self-hosting
 
 1. Choose a single HTTPS origin. Use lower-case ASCII DNS labels and an
