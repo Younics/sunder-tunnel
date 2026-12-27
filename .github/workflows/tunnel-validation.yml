@@ -1,0 +1,34 @@
+name: Tunnel validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Restore locked dependencies
+        run: dotnet restore Sunder.Tunnel.slnx --locked-mode
+      - name: Run loopback tests
+        run: >-
+          dotnet test Sunder.Tunnel.slnx -c Release --no-restore
+          --logger trx --results-directory "$RUNNER_TEMP/test-results"
+          -- RunConfiguration.TreatNoTestsAsError=true
+      - name: Verify the standalone publish
+        run: |
+          dotnet publish src/Sunder.Tunnel -c Release --no-restore -o "$RUNNER_TEMP/tunnel"
+          test -s "$RUNNER_TEMP/tunnel/Sunder.Tunnel.dll"
